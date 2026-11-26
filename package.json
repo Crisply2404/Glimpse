@@ -1,20 +1,22 @@
 {
   "name": "glimpse",
-  "version": "0.1.0",
-  "description": "",
+  "version": "2.0.0",
+  "description": "Tip-of-the-tongue search agent: find the game, film, book, app or site you can only half remember, with quoted evidence for every clue.",
   "scripts": {
-    "test": "vitest run",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "lint": "tsc --noEmit",
+    "test": "vitest run",
+    "eval": "tsx --env-file-if-exists=.env.local scripts/eval.ts",
+    "mcp": "tsx --env-file-if-exists=.env.local scripts/mcp.ts"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "private": "true",
+  "license": "MIT",
+  "private": true,
   "type": "module",
   "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.17.0",
     "next": "^16.1.6",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
@@ -29,7 +31,11 @@
     "eslint-config-next": "^16.1.6",
     "postcss": "^8.5.6",
     "tailwindcss": "^3.4.19",
+    "tsx": "^4.19.2",
     "typescript": "^5.9.3",
     "vitest": "^4.0.18"
+  },
+  "engines": {
+    "node": ">=20.11"
   }
 }

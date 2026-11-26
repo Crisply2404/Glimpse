@@ -1,0 +1,459 @@
+{
+  "mode": "search-only",
+  "cases": "eval/cases.jsonl",
+  "at": "2026-11-26T13:07:28.840Z",
+  "summary": {
+    "n": 32,
+    "hit1": 0.65625,
+    "hit3": 0.71875,
+    "hit5": 0.78125,
+    "mrr": 0.7015625,
+    "errors": 0,
+    "avgMs": 1624,
+    "byKind": {
+      "game": {
+        "n": 13,
+        "hit1": 7,
+        "hit5": 9
+      },
+      "movie": {
+        "n": 8,
+        "hit1": 7,
+        "hit5": 7
+      },
+      "book": {
+        "n": 5,
+        "hit1": 4,
+        "hit5": 4
+      },
+      "software": {
+        "n": 4,
+        "hit1": 2,
+        "hit5": 4
+      },
+      "website": {
+        "n": 2,
+        "hit1": 1,
+        "hit5": 1
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "puddle",
+      "kind": "game",
+      "top": [
+        "Water Sort Challenge - Google Play 上的应用",
+        "‎《倒水游戏 Pouring Game: Liquid Sort》App - App Store",
+        "控制 (游戏) - 维基百科，自由的百科全书",
+        "三星合体诺基亚的方糖N97 elite超载核侧滑游戏手机 - YouTube",
+        "细数世嘉MD十大街机移植游戏，款款童年经典！ - YouTube"
+      ],
+      "rank": 0,
+      "ms": 2341
+    },
+    {
+      "id": "limbo",
+      "kind": "game",
+      "top": [
+        "地狱边境中文版V1.27 安卓版下载",
+        "知名解謎遊戲《LIMBO》今日限時在Steam 平台開放免費下載",
+        "黑白剪影的恐怖游戏你见过没，Steam居然好评如潮",
+        "有个横版游戏是黑色的小人有点探险的那种场面比",
+        "地狱边境中文版安卓版下载"
+      ],
+      "rank": 1,
+      "ms": 1993
+    },
+    {
+      "id": "monument-valley",
+      "kind": "game",
+      "top": [
+        "鬼才画家埃舍尔的作品藏着什么秘密？ | 机核 GCORES",
+        "[杂谈] 几何与视觉魔术——不可能图形。 - 浩阳的动态 - TapTap",
+        "纪念碑谷到埃舍尔玩转视觉欺骗 - 站酷",
+        "在做梦？异次元？还是视错觉？也许你需要换个视角| 果壳 科技有意思",
+        "07、矛盾空间|埃舍尔 - ki妈亲子"
+      ],
+      "rank": 1,
+      "ms": 2096
+    },
+    {
+      "id": "journey",
+      "kind": "game",
+      "top": [
+        "《风之旅人》游戏策划案反推&关卡流程分析&关卡设计分析&个人游玩体验总结 - 哔哩哔哩",
+        "红色沙漠 | 开放世界动作冒险 - Pearl Abyss",
+        "《红色沙漠》全探索图文流程攻略：全区域收集与支线指南_翁卡_雅恩_剧情",
+        "红色沙漠主线剧情|操作|解谜图文攻略第一章 - 爱生活",
+        "首发灾难！玩力竭了！吐槽韩国开放世界新游《红色沙漠》！"
+      ],
+      "rank": 1,
+      "ms": 2093
+    },
+    {
+      "id": "papers-please",
+      "kind": "game",
+      "top": [
+        "请出示文件 - 维基百科，自由的百科全书",
+        "Steam 上的帝国入境所",
+        "POLICE BORDER CONTRABAND PATROL SIMULATOR｜下載版軟體｜任天堂",
+        "异星边境检查员是什么游戏？玩法平台与下载全解析",
+        "像素画风-好玩的像素画风游戏大全免费下载-像素画风游戏合集推荐下载-骑士助手"
+      ],
+      "rank": 1,
+      "ms": 1918
+    },
+    {
+      "id": "katamari",
+      "kind": "game",
+      "top": [
+        "黏黏世界重制版- Google Play 上的应用",
+        "翻滚吧!粘粘球 - App Store",
+        "來自日本的東京迪士尼攻略  滾球遊戲的秘訣雖然有很多人分享秘訣",
+        "粘粘世界 - 维基百科，自由的百科全书",
+        "【遊戲評測】滾啊滾啊滾~為了恢復星空，把塊球越滾越大吧！"
+      ],
+      "rank": 0,
+      "ms": 1125
+    },
+    {
+      "id": "superhot",
+      "kind": "game",
+      "top": [
+        "第一人称射击游戏",
+        "第一人称射击游戏 - 维基百科，自由的百科全书",
+        "Tactic Shot - 射击游戏, 第一人称射击游戏 - Google Play 上的应用",
+        "EA 第一人称射击游戏 | 激烈的第一人称射击动作与标志性战役",
+        "漫谈第一人称射击游戏（FPS）中角色的机制设计 - GameRes游资网"
+      ],
+      "rank": 0,
+      "ms": 1118
+    },
+    {
+      "id": "obra-dinn",
+      "kind": "game",
+      "top": [
+        "作为解谜“游戏”的游戏——《奥伯拉·丁的回归》 | 机核GCORES",
+        "第73期幽灵船：浓雾里的黑帆诡船之谜【海龟汤推理游戏】 - Bilibili",
+        "幽灵诡计 - 维基百科，自由的百科全书",
+        "Death Puzzle - Google Play 上的应用",
+        "Steam 上的Return of the Obra Dinn - 所有游戏"
+      ],
+      "rank": 5,
+      "ms": 1311
+    },
+    {
+      "id": "baba-is-you",
+      "kind": "game",
+      "top": [
+        "10款Steam爆火解压游戏盘点十大解压游戏排行榜",
+        "[Switch]巴巴是你baba is you 美区中文v1.0.12升级补丁整合版",
+        "Switch的隐藏功能清单，多数人只用过一半_游戏机",
+        "《芭芭是你》 評論- Gamereactor 中国",
+        "2019 年版任天堂Switch 优秀游戏盘点：阖家欢乐又一年 - 篝火营地"
+      ],
+      "rank": 2,
+      "ms": 1718
+    },
+    {
+      "id": "osmos",
+      "kind": "game",
+      "top": [
+        "你會發光〉- 由就是南方凱演唱（附歌詞",
+        "會發光的你-歌詞-汪蘇瀧(Silence Wang)",
+        "豆芽鱼 - 发光体『别再置身黑暗之中，为什么要甘于平庸。』【动态歌词 | Pinyin Lyrics】【七月新歌】【AWALK MUSIC】",
+        "光Light - Lyrics and Music by 火箭少女101 Rocket Girls 101 arranged by DreamerLisa",
+        "火箭少女101 Rocket Girls-光Light [拼音+歌词PinYin+Lyrics]"
+      ],
+      "rank": 0,
+      "ms": 2034
+    },
+    {
+      "id": "goose",
+      "kind": "game",
+      "top": [
+        "鹅作剧 - 维基百科，自由的百科全书",
+        "无题大鹅 - 萌娘百科",
+        "Untitled Goose Game是什么游戏？玩法、平台与口碑一篇讲清",
+        "Untitled Goose Game | Epic游戏商城",
+        "大鹅模拟器游戏攻略分享 - 搜狐"
+      ],
+      "rank": 1,
+      "ms": 1056
+    },
+    {
+      "id": "cut-the-rope",
+      "kind": "game",
+      "top": [
+        "割绳子 - 维基百科，自由的百科全书",
+        "割绳子(Cut the Rope) - App Store - Apple",
+        "Cut the Rope - App Store",
+        "Cut the Rope: Magic - Google Play 上的应用",
+        "《怪兽糖果》1-10关通关全攻略 - 百度经验"
+      ],
+      "rank": 1,
+      "ms": 1043
+    },
+    {
+      "id": "fruit-ninja",
+      "kind": "game",
+      "top": [
+        "Fruit Ninja - Wikipedia",
+        "In 2010 you were there, slicing watermelons and dodging bombs ...",
+        "‎Fruit Ninja® App - App Store",
+        "Fruit Ninja for iPhone/Touch Review | Gear Diary",
+        "[MOBILE PHONES JAVA][VERY EARLY 2010s] A 2D Fruit Ninja rip ..."
+      ],
+      "rank": 1,
+      "ms": 1672
+    },
+    {
+      "id": "cube",
+      "kind": "movie",
+      "top": [
+        "心慌方（1997）剧情详解 - Movie Wikia",
+        "异次元杀阵 - 维基百科，自由的百科全书",
+        "电影印象",
+        "他們也剩沒多少日子可活了……導演納塔利以這部驚悚片 - 開眼電影網",
+        "异次元杀阵 - 百度百科"
+      ],
+      "rank": 1,
+      "ms": 1463
+    },
+    {
+      "id": "coherence",
+      "kind": "movie",
+      "top": [
+        "彗星来的那一夜 - 维基百科，自由的百科全书",
+        "‎《彗星來的那一夜Coherence》- Apple TV",
+        "如何评价电影《彗星来的那一夜》，如何理解剧情的发展？ - 知乎",
+        "彗星来的那一夜剧情解析：平行宇宙烧脑神作，8.6分值得看吗？",
+        "05/15 Fri. 彗星來的那一夜Coherence 入場：21:30｜開演：22:10 ..."
+      ],
+      "rank": 1,
+      "ms": 1119
+    },
+    {
+      "id": "primer",
+      "kind": "movie",
+      "top": [
+        "科幻电影《时间机器》解说文案 解说素材 -影猫网",
+        "科幻《时间机器》电影解说文案 -影猫网",
+        "时间机器 - 全部影评\n - 豆瓣",
+        "电影解说：80万年后未来人类重返远古时代解读科幻片《时间机器》",
+        "电影解说#时间机器#电影男子自制时光机，不小心穿越到6亿年以后，眼前景象，难以置信"
+      ],
+      "rank": 0,
+      "ms": 3974
+    },
+    {
+      "id": "man-from-earth",
+      "kind": "movie",
+      "top": [
+        "这个男人来自地球 - 维基百科，自由的百科全书",
+        "電影《這個男人來自地球》：在一萬四千年的記憶中 - 方格子",
+        "一部毫无特效的科幻片，却能颠覆人的三观，拍摄成本更是低到离谱，40万人打出8.5高分，18分钟看完2007年科幻剧情电影《这个男人来自地球》",
+        "这个男人来自地球 - 豆瓣",
+        "有一部電影。 是說男主角活了很久，類似長生不死。 在 ... - Threads"
+      ],
+      "rank": 1,
+      "ms": 1240
+    },
+    {
+      "id": "paprika",
+      "kind": "movie",
+      "top": [
+        "【红辣椒】穿越梦境的少女|更烧脑残酷的日本版盗梦空间|日本动画电影|盗梦侦探",
+        "盜夢偵探(電影) - 維基百科，自由的百科全書",
+        "_6月17日《盜夢偵探》中警長粉川利美的覺醒時刻The ... - Instagram",
+        "由動畫導演今敏執導，劇情改編自日本作家筒井康隆的同名科幻小說",
+        "那就是《夢想機械》的企劃。因為是原創故事很花時間，在 ... - Threads"
+      ],
+      "rank": 1,
+      "ms": 1155
+    },
+    {
+      "id": "groundhog-day",
+      "kind": "movie",
+      "top": [
+        "今天暂时停止 - 维基百科，自由的百科全书",
+        "‎《Groundhog Day》- Apple TV",
+        "男子被困在同一天，只好泡妞打发时间，搞笑却引人深思的经典《土拨鼠之日》",
+        "土拨鼠之日",
+        "土拨鼠之日（1993年哈罗德·雷米斯执导的奇幻片）_百度百科"
+      ],
+      "rank": 1,
+      "ms": 2118
+    },
+    {
+      "id": "truman-show",
+      "kind": "movie",
+      "top": [
+        "博彩优惠存款100%赠送活动：《楚门的世界》——一场被围观的人生",
+        "楚门的世界 - 最新楚门的世界实时滚动快讯，聚合所有楚门的世界相关热门新闻快讯_新浪娱乐",
+        "《疯狂摄影师》第二季一生所爱（上） | CCTV纪录 - YouTube",
+        "电视剧《蒸蒸日上》摄影师跟喝醉了似的，这种角度拍摄沈阳 - 时间线",
+        "Live On (韩国电视剧) - 维基百科，自由的百科全书"
+      ],
+      "rank": 1,
+      "ms": 1387
+    },
+    {
+      "id": "memento",
+      "kind": "movie",
+      "top": [
+        "Movie Name - Memento (2000) - Leonard can't make new memories ...",
+        "Memento (film) - Wikipedia",
+        "Front Row Filmed Entertainment on Facebook: \"Christopher Nolan’s trademark of non-linear storytelling is put to full effect in his 2000 psycholog…\"",
+        "Memento (2000) - IMDb",
+        "Before Inception or Tenet, Nolan gave us Memento, a puzzle told in ..."
+      ],
+      "rank": 1,
+      "ms": 1773
+    },
+    {
+      "id": "algernon",
+      "kind": "book",
+      "top": [
+        "献给阿尔吉侬的花束 ‑ \"句读之间\" ‑ Apple Podcasts",
+        "《献给阿尔吉侬的花束》：一场关于科技与人性的探讨 - 四川省委党校",
+        "小鼠体内养出了“人类大脑”，斯坦福科学家揭开人脑特有神经元的发育 ...",
+        "《献给阿尔吉侬的花束》-全部书评及评分 - 得到APP",
+        "献给阿尔吉侬的花束 - 微信读书- 腾讯"
+      ],
+      "rank": 1,
+      "ms": 1184
+    },
+    {
+      "id": "hitchhiker",
+      "kind": "book",
+      "top": [
+        "生命、宇宙以及任何事情的终极答案 - 维基百科，自由的百科全书",
+        "银河系漫游指南",
+        "42為什麼是終極答案？別慌！宇宙也是草台班子 |《銀河系漫遊指南》系列解說",
+        "为什么说“42”是宇宙的终极答案？",
+        "42这个数字，为什么这么神奇？-虎嗅网"
+      ],
+      "rank": 1,
+      "ms": 1149
+    },
+    {
+      "id": "the-giver",
+      "kind": "book",
+      "top": [
+        "记忆传授人 - 维基百科，自由的百科全书",
+        "記憶傳承人- 維基百科，自由的百科全書",
+        "从《乌托邦》到《桃花源记》，如何让孩子学会看待完美社会",
+        "The Giver记忆传授人",
+        "《记忆传授人》情感的饥饿比肚子的饥饿难受100倍- The Giver"
+      ],
+      "rank": 1,
+      "ms": 1332
+    },
+    {
+      "id": "holes",
+      "kind": "book",
+      "top": [
+        "INCCCCC - BBC News 中文",
+        "現代集中營──來自新疆「再教育營」的證言 - 報導者 The Reporter",
+        "新疆再教育营：学校分隔了维族儿童与家人 - BBC News 中文",
+        "新疆“再教育营”幸存者：宁死不愿受此折磨",
+        "洩密文件顯示維吾爾人被送入新疆再教育營的原因"
+      ],
+      "rank": 0,
+      "ms": 1111
+    },
+    {
+      "id": "enders-game",
+      "kind": "book",
+      "top": [
+        "安德的游戏 - 维基百科，自由的百科全书",
+        "一部科幻星际战争片，人类任命13小男孩为将军 - YouTube",
+        "8歲男孩通過天才選拔，成為地球指揮官，竟一舉消滅了外星蟲族！",
+        "《z6mg·人生就是博(中国区)有限公司官》剧情全解析：天才少年对战 ...",
+        "科幻閱讀日記2003 04 04 致命兒戲"
+      ],
+      "rank": 1,
+      "ms": 1169
+    },
+    {
+      "id": "ncdu",
+      "kind": "software",
+      "top": [
+        "如何使用Linux命令行工具高效查看文件空间占用情况",
+        "Linux服务器磁盘满了，如何判断大文件在哪里？哪些文件可以删除？ - 夏威夷8080",
+        "如何快速找出Linux系统中占用空间最大的目录",
+        "023-Linux 硬盘与磁盘工具 du： 查看目录或文件的磁盘空间使用 - 知乎",
+        "空文件夹占空间吗Linux - 腾讯云开发者社区 - 腾讯云"
+      ],
+      "rank": 1,
+      "ms": 1355
+    },
+    {
+      "id": "excalidraw",
+      "kind": "software",
+      "top": [
+        "Excalidraw镜像发布：手绘风白板助力AI绘图与团队协作",
+        "跃然纸上的灵感再现，手绘风格的开源绘图白板工具：Excalidraw - 个人文章",
+        "Excalidraw手绘白板+AI绘图：技术团队协作新范式",
+        "开源协作白板– 轻量级多用户实时协作白板系统– 支持多用户绘图、文字编辑、图片处理",
+        "释放创造力：Excalidraw手绘白板与AI绘图完美融合原创"
+      ],
+      "rank": 1,
+      "ms": 2065
+    },
+    {
+      "id": "radio-garden",
+      "kind": "website",
+      "top": [
+        "Radio Garden是什么？一篇文章带你玩转全球电台地图",
+        "听世界各地的电台",
+        "用耳朵環遊世界：推薦你一個超酷網站Radio.Garden - 深海札記",
+        "Radio Garden - Google Play 上的应用",
+        "最近常開着嘅網站：Radio Garden。   佢將全球各地的電台標在一颗 ..."
+      ],
+      "rank": 1,
+      "ms": 1028
+    },
+    {
+      "id": "flux",
+      "kind": "software",
+      "top": [
+        "在 Mac 上使用“夜览” - 官方 Apple 支持 (中国)",
+        "亚马逊和苹果正在用科技拯救人类的睡眠！ - 新浪家居",
+        "今天可以很明确的告诉大家：防蓝光没用 - 知乎",
+        "有没有人用过显示器的“护眼模式”或者“低蓝光”模式，然后它就变成新 ...",
+        "小工具：使用F.lux 自動調整電腦螢幕色溫，保護你的眼睛 - YouTube"
+      ],
+      "rank": 4,
+      "ms": 1159
+    },
+    {
+      "id": "spend-bill-gates",
+      "kind": "website",
+      "top": [
+        "这个网站让你“花光比尔盖茨的钱” 900亿美元买买买",
+        "探索海洋新方式：观光潜水艇、游艇、快艇、水上摩托艇、水下漫步设备，让你的旅行不再平凡！-游艇-淘宝好物网",
+        "Play Doesn't Stop At The Buzzer. | NBA Play - Official Home for Daily NBA Interactive Games",
+        "游艇 -【环球博讯】",
+        "在PC 上畅玩《Basket and Ball》| 立即下载"
+      ],
+      "rank": 0,
+      "ms": 3607
+    },
+    {
+      "id": "tldr",
+      "kind": "software",
+      "top": [
+        "Linux 命令完全手册",
+        "TLDR 页：Linux 手册页的简化替代品 - 知乎专栏",
+        "1 Linux初探，打开新世界的大门 | Linux学习",
+        "Linux man手册相关小技巧",
+        "高效利用Linux手册页面提升命令行使用技巧 - OSCHINA - 开源× AI"
+      ],
+      "rank": 2,
+      "ms": 1062
+    }
+  ]
+}

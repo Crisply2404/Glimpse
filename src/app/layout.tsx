@@ -1,26 +1,33 @@
 import "./globals.css";
 
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 
-export const metadata = {
-  title: "Glimpse Demo",
-  description: "用模糊印象找回游戏，并可视化筛选过程（候选池筛选 + 扭蛋掉落）",
+export const metadata: Metadata = {
+  title: "Glimpse · 想不起名字的东西，帮你找回来",
+  description: "只记得零碎印象的游戏、电影、书、软件或网站？Glimpse 把记忆拆成线索，上网找证据、逐条核对，告诉你最可能是什么、凭什么。",
+  icons: {
+    icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c1b19'/%3E%3Ctext x='32' y='43' font-size='34' font-weight='700' text-anchor='middle' fill='%23f7f6f3' font-family='Arial'%3EG%3C/text%3E%3C/svg%3E",
+  },
 };
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f7f6f3" },
+    { media: "(prefers-color-scheme: dark)", color: "#111113" },
+  ],
+};
+
+// Set the theme class before paint so dark-mode users don't see a light flash.
+const themeScript = `try{var t=localStorage.getItem("glimpse.theme");t=t?JSON.parse(t):null;if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="zh-CN" suppressHydrationWarning>
       <head>
-        <link
-          rel="icon"
-          href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A//www.w3.org/2000/svg'%20viewBox%3D'0%200%2064%2064'%3E%3Crect%20width%3D'64'%20height%3D'64'%20rx%3D'12'%20fill%3D'%23111827'/%3E%3Ctext%20x%3D'32'%20y%3D'40'%20font-size%3D'28'%20text-anchor%3D'middle'%20fill%3D'%23fff'%20font-family%3D'Arial%2C%20sans-serif'%3EG%3C/text%3E%3C/svg%3E"
-        />
-        <link
-          rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-        />
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="antialiased">{children}</body>
+      <body>{children}</body>
     </html>
   );
 }

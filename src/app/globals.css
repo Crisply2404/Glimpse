@@ -2,25 +2,50 @@
 @tailwind components;
 @tailwind utilities;
 
-/* 原型里用到的几个自定义类（不想把它们散落到组件里） */
-.transition-all-300 {
-  transition: all 0.3s ease;
+/* Semantic colour tokens (RGB triplets). Dark mode swaps the values, so
+   components use bg-paper / text-ink without dark: variants. */
+:root {
+  --paper: 247 246 243;
+  --surface: 255 255 255;
+  --sunk: 240 238 233;
+  --line: 227 224 217;
+  --ink: 28 27 25;
+  --muted: 110 106 99;
+  --accent: 84 70 210;
+  --ok: 5 150 105;
+  --bad: 225 29 72;
+  color-scheme: light;
 }
 
-.custom-scrollbar::-webkit-scrollbar {
-  width: 10px;
+:root.dark {
+  --paper: 17 17 19;
+  --surface: 26 26 29;
+  --sunk: 34 34 38;
+  --line: 50 50 56;
+  --ink: 236 235 232;
+  --muted: 158 155 149;
+  --accent: 155 143 255;
+  --ok: 52 211 153;
+  --bad: 251 113 133;
+  color-scheme: dark;
 }
 
-.custom-scrollbar::-webkit-scrollbar-track {
-  background: transparent;
+html,
+body {
+  background: rgb(var(--paper));
+  color: rgb(var(--ink));
 }
 
-.custom-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(113, 113, 122, 0.35);
-  border-radius: 999px;
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgba(113, 113, 122, 0.55);
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
-

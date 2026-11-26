@@ -1,13 +1,15 @@
 node_modules
 .next
 out
-
 .DS_Store
 
-# 本地环境变量（不要提交）
+# local env (never commit)
 .env.local
 .env.*.local
 
-# 日志/缓存
+# logs / caches
 *.log
 *.tsbuildinfo
+
+# runtime data (opt-in feedback cases)
+data/

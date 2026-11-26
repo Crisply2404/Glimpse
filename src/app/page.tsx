@@ -1,5 +1,5 @@
-import GlimpseApp from "@/components/glimpse/GlimpseApp";
+import App from "@/components/App";
 
 export default function HomePage() {
-  return <GlimpseApp />;
+  return <App />;
 }
