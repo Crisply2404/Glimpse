@@ -1,0 +1,624 @@
+{
+  "mode": "closed-book",
+  "model": "deepseek-flash",
+  "cases": "eval/cases.jsonl",
+  "at": "2026-12-02T02:51:53.711Z",
+  "summary": {
+    "n": 32,
+    "hit1": 0.9375,
+    "hit3": 1,
+    "hit5": 1,
+    "mrr": 0.9635416666666666,
+    "errors": 0,
+    "avgMs": 3406.0625,
+    "avgTokens": 495.875,
+    "cacheShare": 0,
+    "avgCostUsd": 0.0004862625,
+    "totalCostUsd": 0.0155604,
+    "byKind": {
+      "game": {
+        "n": 13,
+        "hit1": 12,
+        "hit5": 13
+      },
+      "movie": {
+        "n": 8,
+        "hit1": 8,
+        "hit5": 8
+      },
+      "book": {
+        "n": 5,
+        "hit1": 4,
+        "hit5": 5
+      },
+      "software": {
+        "n": 4,
+        "hit1": 4,
+        "hit5": 4
+      },
+      "website": {
+        "n": 2,
+        "hit1": 2,
+        "hit5": 2
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "puddle",
+      "kind": "game",
+      "top": [
+        "Liquid Sketch",
+        "Fluidity",
+        "Puddle",
+        "Mercury Meltdown",
+        "Liquid Physics"
+      ],
+      "rank": 3,
+      "llmCalls": 1,
+      "tokens": 2552,
+      "inputTokens": 119,
+      "cachedTokens": 0,
+      "costUsd": 0.0029552999999999997,
+      "ms": 19988
+    },
+    {
+      "id": "limbo",
+      "kind": "game",
+      "top": [
+        "Limbo",
+        "Toby: The Secret Mine",
+        "Monochroma",
+        "Albert and Otto",
+        "Badland"
+      ],
+      "rank": 1,
+      "llmCalls": 1,
+      "tokens": 791,
+      "inputTokens": 119,
+      "cachedTokens": 0,
+      "costUsd": 0.0008421,
+      "ms": 6207
+    },
+    {
+      "id": "monument-valley",
+      "kind": "game",
+      "top": [
+        "纪念碑谷（Monument Valley）",
+        "Monument Valley",
+        "纪念碑谷2（Monument Valley 2）",
+        "Monument Valley 2",
+        "谜画之塔（Drawn: The Painted Tower）"
+      ],
+      "rank": 1,
+      "llmCalls": 1,
+      "tokens": 380,
+      "inputTokens": 123,
+      "cachedTokens": 0,
+      "costUsd": 0.00034529999999999994,
+      "ms": 2576
+    },
+    {
+      "id": "journey",
+      "kind": "game",
+      "top": [
+        "Journey",
+        "风之旅人",
+        "旅途",
+        "风之旅",
+        "Journey (2012 video game)"
+      ],
+      "rank": 1,
+      "llmCalls": 1,
+      "tokens": 348,
+      "inputTokens": 131,
+      "cachedTokens": 0,
+      "costUsd": 0.00029969999999999997,
+      "ms": 1765
+    },
+    {
+      "id": "papers-please",
+      "kind": "game",
+      "top": [
+        "Papers, Please",
+        "Not Tonight",
+        "Beholder",
+        "The Republia Times",
+        "Death and Taxes"
+      ],
+      "rank": 1,
+      "llmCalls": 1,
+      "tokens": 402,
+      "inputTokens": 120,
+      "cachedTokens": 0,
+      "costUsd": 0.0003744,
+      "ms": 2669
+    },
+    {
+      "id": "katamari",
+      "kind": "game",
+      "top": [
+        "块魂（Katamari Damacy）",
+        "Katamari Damacy",
+        "大家的块魂",
+        "块魂2",
+        "Beautiful Katamari"
+      ],
+      "rank": 1,
+      "llmCalls": 1,
+      "tokens": 385,
+      "inputTokens": 125,
+      "cachedTokens": 0,
+      "costUsd": 0.0003495,
+      "ms": 3555
+    },
+    {
+      "id": "superhot",
+      "kind": "game",
+      "top": [
+        "SUPERHOT",
+        "SUPERHOT VR",
+        "SUPERHOT: MIND CONTROL DELETE",
+        "Superhot Prototype",
+        "SUPERHOT (2013 browser prototype)"
+      ],
+      "rank": 1,
+      "llmCalls": 1,
+      "tokens": 412,
+      "inputTokens": 116,
+      "cachedTokens": 0,
+      "costUsd": 0.00039,
+      "ms": 2367
+    },
+    {
+      "id": "obra-dinn",
+      "kind": "game",
+      "top": [
+        "Return of the Obra Dinn",
+        "奥伯拉丁的回归",
+        "奥伯拉丁号归来",
+        "奥伯拉丁号的回归",
+        "Obra Dinn"
+      ],
+      "rank": 1,
+      "llmCalls": 1,
+      "tokens": 550,
+      "inputTokens": 129,
+      "cachedTokens": 0,
+      "costUsd": 0.0005438999999999999,
+      "ms": 3197
+    },
+    {
+      "id": "baba-is-you",
+      "kind": "game",
+      "top": [
+        "Baba Is You",
+        "巴巴是你",
+        "Baba is You",
+        "BABA IS YOU",
+        "Baba Is You（巴巴是你）"
+      ],
+      "rank": 1,
+      "llmCalls": 1,
+      "tokens": 703,
+      "inputTokens": 119,
+      "cachedTokens": 0,
+      "costUsd": 0.0007365,
+      "ms": 4731
+    },
+    {
+      "id": "osmos",
+      "kind": "game",
+      "top": [
+        "Osmos",
+        "星噬",
+        "flOw",
+        "Agar.io",
+        "Spore"
+      ],
+      "rank": 1,
+      "llmCalls": 1,
+      "tokens": 363,
+      "inputTokens": 120,
+      "cachedTokens": 0,
+      "costUsd": 0.00032759999999999994,
+      "ms": 2403
+    },
+    {
+      "id": "goose",
+      "kind": "game",
+      "top": [
+        "Untitled Goose Game",
+        "捣蛋鹅",
+        "无题鹅游戏",
+        "鹅作剧",
+        "鹅模拟器"
+      ],
+      "rank": 1,
+      "llmCalls": 1,
+      "tokens": 343,
+      "inputTokens": 118,
+      "cachedTokens": 0,
+      "costUsd": 0.0003054,
+      "ms": 2938
+    },
+    {
+      "id": "cut-the-rope",
+      "kind": "game",
+      "top": [
+        "割绳子",
+        "Cut the Rope",
+        "割绳子2",
+        "Cut the Rope: Experiments",
+        "割绳子：时光旅行"
+      ],
+      "rank": 1,
+      "llmCalls": 1,
+      "tokens": 314,
+      "inputTokens": 117,
+      "cachedTokens": 0,
+      "costUsd": 0.0002715,
+      "ms": 1725
+    },
+    {
+      "id": "fruit-ninja",
+      "kind": "game",
+      "top": [
+        "Fruit Ninja",
+        "Fruit Ninja Free",
+        "Fruit Ninja HD",
+        "Fruit Ninja Classic",
+        "Fruit Slice"
+      ],
+      "rank": 1,
+      "llmCalls": 1,
+      "tokens": 406,
+      "inputTokens": 117,
+      "cachedTokens": 0,
+      "costUsd": 0.0003819,
+      "ms": 2173
+    },
+    {
+      "id": "cube",
+      "kind": "movie",
+      "top": [
+        "Cube",
+        "心慌方",
+        "异次元杀阵",
+        "Cube (1997)",
+        "立方体"
+      ],
+      "rank": 1,
+      "llmCalls": 1,
+      "tokens": 344,
+      "inputTokens": 125,
+      "cachedTokens": 0,
+      "costUsd": 0.00030030000000000004,
+      "ms": 1818
+    },
+    {
+      "id": "coherence",
+      "kind": "movie",
+      "top": [
+        "彗星来的那一夜",
+        "Coherence",
+        "相干性",
+        "彗星夜",
+        "彗星来临的那一夜"
+      ],
+      "rank": 1,
+      "llmCalls": 1,
+      "tokens": 504,
+      "inputTokens": 120,
+      "cachedTokens": 0,
+      "costUsd": 0.0004967999999999999,
+      "ms": 2935
+    },
+    {
+      "id": "primer",
+      "kind": "movie",
+      "top": [
+        "Primer（《雷管》）",
+        "《雷管》",
+        "《初始者》",
+        "Primer (2004)",
+        "Timecrimes（《时空罪恶》）"
+      ],
+      "rank": 1,
+      "llmCalls": 1,
+      "tokens": 705,
+      "inputTokens": 118,
+      "cachedTokens": 0,
+      "costUsd": 0.0007398,
+      "ms": 4899
+    },
+    {
+      "id": "man-from-earth",
+      "kind": "movie",
+      "top": [
+        "The Man from Earth",
+        "这个男人来自地球",
+        "来自地球的男人",
+        "地球上的男人",
+        "The Man from Earth (2007)"
+      ],
+      "rank": 1,
+      "llmCalls": 1,
+      "tokens": 310,
+      "inputTokens": 119,
+      "cachedTokens": 0,
+      "costUsd": 0.0002649,
+      "ms": 1972
+    },
+    {
+      "id": "paprika",
+      "kind": "movie",
+      "top": [
+        "红辣椒",
+        "盗梦侦探",
+        "Paprika",
+        "パプリカ",
+        "梦侦探"
+      ],
+      "rank": 1,
+      "llmCalls": 1,
+      "tokens": 445,
+      "inputTokens": 123,
+      "cachedTokens": 0,
+      "costUsd": 0.00042329999999999993,
+      "ms": 2680
+    },
+    {
+      "id": "groundhog-day",
+      "kind": "movie",
+      "top": [
+        "土拨鼠之日",
+        "Groundhog Day",
+        "偷天情缘",
+        "今天暂时停止",
+        "土拨鼠日"
+      ],
+      "rank": 1,
+      "llmCalls": 1,
+      "tokens": 297,
+      "inputTokens": 115,
+      "cachedTokens": 0,
+      "costUsd": 0.0002529,
+      "ms": 1493
+    },
+    {
+      "id": "truman-show",
+      "kind": "movie",
+      "top": [
+        "楚门的世界",
+        "The Truman Show",
+        "真人Show",
+        "楚门秀",
+        "Truman Show"
+      ],
+      "rank": 1,
+      "llmCalls": 1,
+      "tokens": 344,
+      "inputTokens": 127,
+      "cachedTokens": 0,
+      "costUsd": 0.0002985,
+      "ms": 1873
+    },
+    {
+      "id": "memento",
+      "kind": "movie",
+      "top": [
+        "Memento",
+        "Memento (2000 film)",
+        "Christopher Nolan's Memento",
+        "Memento (film)",
+        "Memento by Christopher Nolan"
+      ],
+      "rank": 1,
+      "llmCalls": 1,
+      "tokens": 328,
+      "inputTokens": 126,
+      "cachedTokens": 0,
+      "costUsd": 0.0002802,
+      "ms": 2068
+    },
+    {
+      "id": "algernon",
+      "kind": "book",
+      "top": [
+        "献给阿尔吉侬的花束",
+        "Flowers for Algernon",
+        "阿尔吉侬的花束",
+        "献给阿尔吉农的花束",
+        "丹尼尔·凯斯《献给阿尔吉侬的花束》"
+      ],
+      "rank": 1,
+      "llmCalls": 1,
+      "tokens": 357,
+      "inputTokens": 128,
+      "cachedTokens": 0,
+      "costUsd": 0.00031319999999999997,
+      "ms": 1680
+    },
+    {
+      "id": "hitchhiker",
+      "kind": "book",
+      "top": [
+        "《银河系漫游指南》",
+        "The Hitchhiker's Guide to the Galaxy",
+        "《银河系搭车客指南》",
+        "《银河系漫游指南》（道格拉斯·亚当斯）",
+        "Hitchhiker's Guide to the Galaxy"
+      ],
+      "rank": 1,
+      "llmCalls": 1,
+      "tokens": 401,
+      "inputTokens": 124,
+      "cachedTokens": 0,
+      "costUsd": 0.0003696,
+      "ms": 2764
+    },
+    {
+      "id": "the-giver",
+      "kind": "book",
+      "top": [
+        "The Giver",
+        "记忆传授人",
+        "記憶傳授人",
+        "赐者",
+        "记忆传承人"
+      ],
+      "rank": 1,
+      "llmCalls": 1,
+      "tokens": 975,
+      "inputTokens": 128,
+      "cachedTokens": 0,
+      "costUsd": 0.0010548,
+      "ms": 10931
+    },
+    {
+      "id": "holes",
+      "kind": "book",
+      "top": [
+        "《洞》",
+        "Holes",
+        "《别有洞天》",
+        "小说《洞》",
+        "电影《别有洞天》"
+      ],
+      "rank": 2,
+      "llmCalls": 1,
+      "tokens": 349,
+      "inputTokens": 121,
+      "cachedTokens": 0,
+      "costUsd": 0.0003099,
+      "ms": 2866
+    },
+    {
+      "id": "enders-game",
+      "kind": "book",
+      "top": [
+        "安德的游戏",
+        "Ender's Game",
+        "《安德的游戏》电影",
+        "安德的游戏（小说）",
+        "Orson Scott Card 的 Ender's Game"
+      ],
+      "rank": 1,
+      "llmCalls": 1,
+      "tokens": 330,
+      "inputTokens": 125,
+      "cachedTokens": 0,
+      "costUsd": 0.0002835,
+      "ms": 1760
+    },
+    {
+      "id": "ncdu",
+      "kind": "software",
+      "top": [
+        "ncdu",
+        "gdu",
+        "dua",
+        "duc",
+        "diskus"
+      ],
+      "rank": 1,
+      "llmCalls": 1,
+      "tokens": 392,
+      "inputTokens": 117,
+      "cachedTokens": 0,
+      "costUsd": 0.00036510000000000004,
+      "ms": 2770
+    },
+    {
+      "id": "excalidraw",
+      "kind": "software",
+      "top": [
+        "Excalidraw",
+        "tldraw",
+        "Drawnix",
+        "WBO",
+        "Rough.js"
+      ],
+      "rank": 1,
+      "llmCalls": 1,
+      "tokens": 436,
+      "inputTokens": 116,
+      "cachedTokens": 0,
+      "costUsd": 0.0004188,
+      "ms": 2388
+    },
+    {
+      "id": "radio-garden",
+      "kind": "website",
+      "top": [
+        "Radio Garden",
+        "Radio.Garden",
+        "Radio Garden Live",
+        "Globe Radio",
+        "Radiooooo"
+      ],
+      "rank": 1,
+      "llmCalls": 1,
+      "tokens": 274,
+      "inputTokens": 111,
+      "cachedTokens": 0,
+      "costUsd": 0.00022889999999999998,
+      "ms": 1582
+    },
+    {
+      "id": "flux",
+      "kind": "software",
+      "top": [
+        "f.lux",
+        "Windows 夜间模式（Night Light）",
+        "Redshift",
+        "Iris",
+        "Twilight"
+      ],
+      "rank": 1,
+      "llmCalls": 1,
+      "tokens": 350,
+      "inputTokens": 117,
+      "cachedTokens": 0,
+      "costUsd": 0.0003147,
+      "ms": 2105
+    },
+    {
+      "id": "spend-bill-gates",
+      "kind": "website",
+      "top": [
+        "Spend Bill Gates' Money",
+        "花光比尔·盖茨的钱",
+        "比尔·盖茨花钱模拟器",
+        "Spend Bill Gates Money",
+        "花掉比尔·盖茨的钱"
+      ],
+      "rank": 1,
+      "llmCalls": 1,
+      "tokens": 499,
+      "inputTokens": 121,
+      "cachedTokens": 0,
+      "costUsd": 0.0004898999999999999,
+      "ms": 2635
+    },
+    {
+      "id": "tldr",
+      "kind": "software",
+      "top": [
+        "tldr",
+        "cheat",
+        "eg",
+        "bro pages",
+        "navi"
+      ],
+      "rank": 1,
+      "llmCalls": 1,
+      "tokens": 279,
+      "inputTokens": 114,
+      "cachedTokens": 0,
+      "costUsd": 0.00023219999999999998,
+      "ms": 1481
+    }
+  ]
+}

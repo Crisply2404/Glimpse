@@ -5,7 +5,7 @@
 //   npm run eval -- --mode closed-book      one model call, no tools: "name 5 guesses"
 //   npm run eval -- --mode search-only      no model: does the raw description's top-10 web results mention the answer?
 //
-// Options: --cases FILE  --ids a,b  --limit N  --concurrency N  --max-steps N  --label NAME
+// Options: --cases FILE  --ids a,b  --limit N  --concurrency N  --max-steps N  --label NAME  --no-web
 // Results are written to eval/results/<date>-<mode>[-label].json.
 
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -18,6 +18,7 @@ import { createOpenAICompatible, parseJsonObject } from "../src/core/llm";
 import { rankCandidates } from "../src/core/scoring";
 import { addClue, createSession } from "../src/core/session";
 import { createSearchProvider } from "../src/core/tools/search";
+import { costUsd } from "../src/core/trace";
 
 type Mode = "agent" | "closed-book" | "search-only";
 
@@ -40,7 +41,7 @@ async function mapLimit<T, R>(items: T[], limit: number, fn: (item: T, i: number
   return out;
 }
 
-async function runCase(mode: Mode, c: EvalCase, maxSteps: number): Promise<CaseResult> {
+async function runCase(mode: Mode, c: EvalCase, maxSteps: number, webSearch: boolean): Promise<CaseResult> {
   const t0 = Date.now();
   const base = { id: c.id, kind: c.kind, top: [] as string[], rank: 0 };
 
@@ -71,13 +72,16 @@ async function runCase(mode: Mode, c: EvalCase, maxSteps: number): Promise<CaseR
       rank: rankOfAnswer(guesses.map((name) => ({ name })), c.answers),
       llmCalls: 1,
       tokens: res.usage.inputTokens + res.usage.outputTokens,
+      inputTokens: res.usage.inputTokens,
+      cachedTokens: res.usage.cachedInputTokens,
+      costUsd: costUsd(res.usage, settings.pricing),
       ms: Date.now() - t0,
     };
   }
 
   const session = createSession(c.description);
   for (const clue of c.clues ?? []) addClue(session, { text: clue.text, polarity: clue.polarity, origin: "user", weight: 2 });
-  const { run } = await runAgent(session, buildDeps(settings), { allowAskUser: false, budget: { maxSteps } });
+  const { run } = await runAgent(session, buildDeps(webSearch ? settings : { ...settings, search: undefined }), { allowAskUser: false, budget: { maxSteps } });
   const ranked = rankCandidates(session);
   return {
     ...base,
@@ -87,6 +91,8 @@ async function runCase(mode: Mode, c: EvalCase, maxSteps: number): Promise<CaseR
     steps: run.steps,
     llmCalls: run.usage.llmCalls,
     tokens: run.usage.inputTokens + run.usage.outputTokens,
+    inputTokens: run.usage.inputTokens,
+    cachedTokens: run.usage.cachedInputTokens,
     searches: run.usage.searches + run.usage.catalogLookups,
     costUsd: run.costUsd,
     ms: Date.now() - t0,
@@ -105,14 +111,17 @@ async function main() {
   if (limit > 0) cases = cases.slice(0, limit);
   const concurrency = Number(arg("concurrency", mode === "agent" ? "3" : "4"));
   const maxSteps = Number(arg("max-steps", "12"));
+  // --no-web：agent 模式下不给全网搜索，只用免 Key 的目录
+  const webSearch = !process.argv.includes("--no-web");
 
   const model = settingsFromEnv()?.llm.model;
-  console.log(`mode=${mode} cases=${cases.length} concurrency=${concurrency}${mode !== "search-only" ? ` model=${model}` : ""}`);
+  const webLabel = mode === "agent" ? ` web=${webSearch ? settingsFromEnv()?.search?.provider ?? "off" : "off"}` : "";
+  console.log(`mode=${mode} cases=${cases.length} concurrency=${concurrency}${mode !== "search-only" ? ` model=${model}` : ""}${webLabel}`);
 
   const results = await mapLimit(cases, concurrency, async (c) => {
     let r: CaseResult;
     try {
-      r = await runCase(mode, c, maxSteps);
+      r = await runCase(mode, c, maxSteps, webSearch);
     } catch (e) {
       r = { id: c.id, kind: c.kind, top: [], rank: 0, ms: 0, error: e instanceof Error ? e.message : String(e) };
     }
@@ -125,9 +134,13 @@ async function main() {
   const name = `${new Date().toISOString().slice(0, 10)}-${mode}${label ? `-${label}` : ""}`;
   const out = path.join("eval", "results", `${name}.json`);
   await mkdir(path.dirname(out), { recursive: true });
-  await writeFile(out, `${JSON.stringify({ mode, model: mode === "search-only" ? undefined : model, cases: casesFile, at: new Date().toISOString(), summary, results }, null, 2)}\n`);
+  await writeFile(
+    out,
+    `${JSON.stringify({ mode, model: mode === "search-only" ? undefined : model, webSearch: mode === "agent" ? webSearch : undefined, cases: casesFile, at: new Date().toISOString(), summary, results }, null, 2)}\n`,
+  );
 
-  console.log(`\n${summaryTable([{ label: `${mode}${model && mode !== "search-only" ? ` (${model})` : ""}`, summary }])}`);
+  console.log(`\n${summaryTable([{ label: `${mode}${model && mode !== "search-only" ? ` (${model})` : ""}${webLabel}`, summary }])}`);
+  if (summary.totalCostUsd !== undefined) console.log(`total cost $${summary.totalCostUsd.toFixed(4)}`);
   console.log(`\nby kind: ${Object.entries(summary.byKind).map(([k, v]) => `${k} ${v.hit1}/${v.n}`).join(", ")}`);
   console.log(`saved ${out}`);
 }

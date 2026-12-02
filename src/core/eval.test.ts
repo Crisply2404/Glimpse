@@ -2,13 +2,20 @@ import { readFileSync } from "node:fs";
 
 import { describe, expect, it } from "vitest";
 
-import { parseCases, rankInText, rankOfAnswer, summarize } from "./eval";
+import { nameVariants, parseCases, rankInText, rankOfAnswer, summarize } from "./eval";
 
 describe("eval scoring", () => {
   it("matches answers through names and aliases", () => {
     const ranked = [{ name: "Where's My Water?" }, { name: "地狱边境", aliases: ["LIMBO"] }];
     expect(rankOfAnswer(ranked, ["Limbo"])).toBe(2);
     expect(rankOfAnswer(ranked, ["Inside"])).toBe(0);
+  });
+
+  it("reads names that carry a translation in brackets or alternatives after a slash", () => {
+    expect(nameVariants("Limbo（地狱边境）")).toEqual(["Limbo（地狱边境）", "Limbo", "地狱边境"]);
+    expect(rankOfAnswer([{ name: "Limbo（地狱边境）" }], ["Limbo"])).toBe(1);
+    expect(rankOfAnswer([{ name: "HydroTilt / Hydro Tilt" }, { name: "Puddle / Puddle+" }], ["Puddle"])).toBe(2);
+    expect(rankOfAnswer([{ name: "Paprika (红辣椒 / 盗梦侦探)" }], ["盗梦侦探"])).toBe(1);
   });
 
   it("finds an answer mentioned in plain search results", () => {

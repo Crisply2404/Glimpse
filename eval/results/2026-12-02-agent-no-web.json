@@ -1,0 +1,617 @@
+{
+  "mode": "agent",
+  "model": "deepseek-flash",
+  "webSearch": false,
+  "cases": "eval/cases.jsonl",
+  "at": "2026-12-02T03:05:28.950Z",
+  "summary": {
+    "n": 32,
+    "hit1": 1,
+    "hit3": 1,
+    "hit5": 1,
+    "mrr": 1,
+    "errors": 0,
+    "avgMs": 33529.03125,
+    "avgSteps": 6.3125,
+    "avgLlmCalls": 9.5,
+    "avgTokens": 33365.875,
+    "avgSearches": 3.03125,
+    "cacheShare": 0.5292600851771246,
+    "avgCostUsd": 0.0105126615,
+    "totalCostUsd": 0.336405168,
+    "byKind": {
+      "game": {
+        "n": 13,
+        "hit1": 13,
+        "hit5": 13
+      },
+      "movie": {
+        "n": 8,
+        "hit1": 8,
+        "hit5": 8
+      },
+      "book": {
+        "n": 5,
+        "hit1": 5,
+        "hit5": 5
+      },
+      "software": {
+        "n": 4,
+        "hit1": 4,
+        "hit5": 4
+      },
+      "website": {
+        "n": 2,
+        "hit1": 2,
+        "hit5": 2
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "puddle",
+      "kind": "game",
+      "top": [
+        "Puddle 92%"
+      ],
+      "rank": 1,
+      "status": "solved",
+      "steps": 5,
+      "llmCalls": 7,
+      "tokens": 31219,
+      "inputTokens": 25653,
+      "cachedTokens": 12160,
+      "searches": 8,
+      "costUsd": 0.01080006,
+      "ms": 39582
+    },
+    {
+      "id": "limbo",
+      "kind": "game",
+      "top": [
+        "Limbo 85%"
+      ],
+      "rank": 1,
+      "status": "solved",
+      "steps": 6,
+      "llmCalls": 9,
+      "tokens": 26309,
+      "inputTokens": 22123,
+      "cachedTokens": 12288,
+      "searches": 2,
+      "costUsd": 0.008047428,
+      "ms": 30011
+    },
+    {
+      "id": "monument-valley",
+      "kind": "game",
+      "top": [
+        "Monument Valley+（纪念碑谷 Apple Arcade 版） 68%",
+        "Monument Valley（纪念碑谷） 15%",
+        "Monument Valley 2（纪念碑谷2） 15%",
+        "Monument Valley 3（纪念碑谷3） 0%"
+      ],
+      "rank": 1,
+      "status": "exhausted",
+      "steps": 12,
+      "llmCalls": 18,
+      "tokens": 100486,
+      "inputTokens": 84681,
+      "cachedTokens": 46464,
+      "searches": 4,
+      "costUsd": 0.030709884,
+      "ms": 95776
+    },
+    {
+      "id": "journey",
+      "kind": "game",
+      "top": [
+        "Journey 90%"
+      ],
+      "rank": 1,
+      "status": "solved",
+      "steps": 5,
+      "llmCalls": 7,
+      "tokens": 21733,
+      "inputTokens": 18940,
+      "cachedTokens": 9344,
+      "searches": 3,
+      "costUsd": 0.006286464,
+      "ms": 21692
+    },
+    {
+      "id": "papers-please",
+      "kind": "game",
+      "top": [
+        "Papers, Please 90%"
+      ],
+      "rank": 1,
+      "status": "solved",
+      "steps": 5,
+      "llmCalls": 7,
+      "tokens": 18115,
+      "inputTokens": 15882,
+      "cachedTokens": 8832,
+      "searches": 2,
+      "costUsd": 0.004847592,
+      "ms": 19266
+    },
+    {
+      "id": "katamari",
+      "kind": "game",
+      "top": [
+        "Katamari Damacy（塊魂，2004） 68%",
+        "We Love Katamari（みんな大好き塊魂） 15%",
+        "Beautiful Katamari（ビューティフル塊魂） 15%",
+        "Katamari Damacy REROLL（塊魂 安可） 0%"
+      ],
+      "rank": 1,
+      "status": "exhausted",
+      "steps": 12,
+      "llmCalls": 21,
+      "tokens": 93204,
+      "inputTokens": 77328,
+      "cachedTokens": 43008,
+      "searches": 5,
+      "costUsd": 0.029605248,
+      "ms": 82168
+    },
+    {
+      "id": "superhot",
+      "kind": "game",
+      "top": [
+        "SUPERHOT 87%",
+        "SUPERHOT VR 4%",
+        "SUPERHOT: MIND CONTROL DELETE 4%"
+      ],
+      "rank": 1,
+      "status": "solved",
+      "steps": 5,
+      "llmCalls": 9,
+      "tokens": 24093,
+      "inputTokens": 20615,
+      "cachedTokens": 9856,
+      "searches": 2,
+      "costUsd": 0.007460436,
+      "ms": 18622
+    },
+    {
+      "id": "obra-dinn",
+      "kind": "game",
+      "top": [
+        "Return of the Obra Dinn 100%"
+      ],
+      "rank": 1,
+      "status": "solved",
+      "steps": 12,
+      "llmCalls": 17,
+      "tokens": 59063,
+      "inputTokens": 50268,
+      "cachedTokens": 29440,
+      "searches": 2,
+      "costUsd": 0.01697904,
+      "ms": 64100
+    },
+    {
+      "id": "baba-is-you",
+      "kind": "game",
+      "top": [
+        "Baba Is You 75%"
+      ],
+      "rank": 1,
+      "status": "solved",
+      "steps": 5,
+      "llmCalls": 7,
+      "tokens": 18872,
+      "inputTokens": 16145,
+      "cachedTokens": 8960,
+      "searches": 2,
+      "costUsd": 0.00548166,
+      "ms": 20014
+    },
+    {
+      "id": "osmos",
+      "kind": "game",
+      "top": [
+        "Osmos 99%",
+        "Agar.io 0%"
+      ],
+      "rank": 1,
+      "status": "solved",
+      "steps": 6,
+      "llmCalls": 9,
+      "tokens": 28378,
+      "inputTokens": 23486,
+      "cachedTokens": 11776,
+      "searches": 3,
+      "costUsd": 0.009454056,
+      "ms": 26665
+    },
+    {
+      "id": "goose",
+      "kind": "game",
+      "top": [
+        "Untitled Goose Game 99%"
+      ],
+      "rank": 1,
+      "status": "solved",
+      "steps": 5,
+      "llmCalls": 7,
+      "tokens": 18356,
+      "inputTokens": 16137,
+      "cachedTokens": 8960,
+      "searches": 2,
+      "costUsd": 0.00486966,
+      "ms": 17019
+    },
+    {
+      "id": "cut-the-rope",
+      "kind": "game",
+      "top": [
+        "Cut the Rope 99%"
+      ],
+      "rank": 1,
+      "status": "solved",
+      "steps": 5,
+      "llmCalls": 7,
+      "tokens": 19771,
+      "inputTokens": 17411,
+      "cachedTokens": 9728,
+      "searches": 2,
+      "costUsd": 0.005195268,
+      "ms": 16793
+    },
+    {
+      "id": "fruit-ninja",
+      "kind": "game",
+      "top": [
+        "Fruit Ninja 95%"
+      ],
+      "rank": 1,
+      "status": "solved",
+      "steps": 4,
+      "llmCalls": 6,
+      "tokens": 16042,
+      "inputTokens": 13733,
+      "cachedTokens": 7936,
+      "searches": 2,
+      "costUsd": 0.004557515999999999,
+      "ms": 16740
+    },
+    {
+      "id": "cube",
+      "kind": "movie",
+      "top": [
+        "Cube 69%",
+        "Cube 2: Hypercube 15%",
+        "Cube Zero 15%"
+      ],
+      "rank": 1,
+      "status": "exhausted",
+      "steps": 12,
+      "llmCalls": 18,
+      "tokens": 78785,
+      "inputTokens": 65319,
+      "cachedTokens": 34816,
+      "searches": 2,
+      "costUsd": 0.025518996,
+      "ms": 71117
+    },
+    {
+      "id": "coherence",
+      "kind": "movie",
+      "top": [
+        "Coherence 90%"
+      ],
+      "rank": 1,
+      "status": "solved",
+      "steps": 4,
+      "llmCalls": 6,
+      "tokens": 13277,
+      "inputTokens": 10947,
+      "cachedTokens": 6656,
+      "searches": 0,
+      "costUsd": 0.004123236,
+      "ms": 16304
+    },
+    {
+      "id": "primer",
+      "kind": "movie",
+      "top": [
+        "Primer 97%"
+      ],
+      "rank": 1,
+      "status": "solved",
+      "steps": 5,
+      "llmCalls": 7,
+      "tokens": 17248,
+      "inputTokens": 14502,
+      "cachedTokens": 8704,
+      "searches": 2,
+      "costUsd": 0.005086823999999999,
+      "ms": 20479
+    },
+    {
+      "id": "man-from-earth",
+      "kind": "movie",
+      "top": [
+        "The Man from Earth 99%"
+      ],
+      "rank": 1,
+      "status": "solved",
+      "steps": 5,
+      "llmCalls": 7,
+      "tokens": 16823,
+      "inputTokens": 14604,
+      "cachedTokens": 8704,
+      "searches": 2,
+      "costUsd": 0.004485024,
+      "ms": 16777
+    },
+    {
+      "id": "paprika",
+      "kind": "movie",
+      "top": [
+        "Paprika (パプリカ) 89%"
+      ],
+      "rank": 1,
+      "status": "solved",
+      "steps": 5,
+      "llmCalls": 7,
+      "tokens": 17945,
+      "inputTokens": 15290,
+      "cachedTokens": 8832,
+      "searches": 3,
+      "costUsd": 0.005176392,
+      "ms": 20216
+    },
+    {
+      "id": "groundhog-day",
+      "kind": "movie",
+      "top": [
+        "Groundhog Day 96%"
+      ],
+      "rank": 1,
+      "status": "solved",
+      "steps": 4,
+      "llmCalls": 6,
+      "tokens": 13769,
+      "inputTokens": 12259,
+      "cachedTokens": 7040,
+      "searches": 2,
+      "costUsd": 0.0034199400000000002,
+      "ms": 11784
+    },
+    {
+      "id": "truman-show",
+      "kind": "movie",
+      "top": [
+        "The Truman Show 79%"
+      ],
+      "rank": 1,
+      "status": "solved",
+      "steps": 4,
+      "llmCalls": 6,
+      "tokens": 14529,
+      "inputTokens": 11988,
+      "cachedTokens": 7296,
+      "searches": 2,
+      "costUsd": 0.004500576,
+      "ms": 18340
+    },
+    {
+      "id": "memento",
+      "kind": "movie",
+      "top": [
+        "Memento 98%",
+        "Ghajini 1%"
+      ],
+      "rank": 1,
+      "status": "solved",
+      "steps": 4,
+      "llmCalls": 7,
+      "tokens": 19335,
+      "inputTokens": 15565,
+      "cachedTokens": 8192,
+      "searches": 2,
+      "costUsd": 0.006785052,
+      "ms": 20988
+    },
+    {
+      "id": "algernon",
+      "kind": "book",
+      "top": [
+        "Flowers for Algernon（献给阿尔吉侬的花束） 98%"
+      ],
+      "rank": 1,
+      "status": "solved",
+      "steps": 4,
+      "llmCalls": 6,
+      "tokens": 18015,
+      "inputTokens": 14589,
+      "cachedTokens": 7680,
+      "searches": 2,
+      "costUsd": 0.0062299799999999995,
+      "ms": 22519
+    },
+    {
+      "id": "hitchhiker",
+      "kind": "book",
+      "top": [
+        "The Hitchhiker's Guide to the Galaxy（《银河系漫游指南》） 99%"
+      ],
+      "rank": 1,
+      "status": "solved",
+      "steps": 6,
+      "llmCalls": 8,
+      "tokens": 25714,
+      "inputTokens": 23025,
+      "cachedTokens": 12288,
+      "searches": 2,
+      "costUsd": 0.006521628,
+      "ms": 19192
+    },
+    {
+      "id": "the-giver",
+      "kind": "book",
+      "top": [
+        "The Giver 97%",
+        "Messenger 0%",
+        "Son 0%",
+        "Gathering Blue 0%"
+      ],
+      "rank": 1,
+      "status": "solved",
+      "steps": 4,
+      "llmCalls": 9,
+      "tokens": 28038,
+      "inputTokens": 19270,
+      "cachedTokens": 8832,
+      "searches": 2,
+      "costUsd": 0.013705992,
+      "ms": 33519
+    },
+    {
+      "id": "holes",
+      "kind": "book",
+      "top": [
+        "Holes 87%"
+      ],
+      "rank": 1,
+      "status": "solved",
+      "steps": 5,
+      "llmCalls": 7,
+      "tokens": 21393,
+      "inputTokens": 16983,
+      "cachedTokens": 8832,
+      "searches": 3,
+      "costUsd": 0.007790292,
+      "ms": 28816
+    },
+    {
+      "id": "enders-game",
+      "kind": "book",
+      "top": [
+        "Ender's Game（安德的游戏） 65%",
+        "Ender's Shadow（安德的影子） 3%"
+      ],
+      "rank": 1,
+      "status": "exhausted",
+      "steps": 12,
+      "llmCalls": 16,
+      "tokens": 65568,
+      "inputTokens": 54481,
+      "cachedTokens": 31872,
+      "searches": 4,
+      "costUsd": 0.020278332,
+      "ms": 71619
+    },
+    {
+      "id": "ncdu",
+      "kind": "software",
+      "top": [
+        "ncdu (NCurses Disk Usage) 90%",
+        "gdu (go DiskUsage) 4%",
+        "dua-cli (dua) 4%"
+      ],
+      "rank": 1,
+      "status": "solved",
+      "steps": 6,
+      "llmCalls": 10,
+      "tokens": 33665,
+      "inputTokens": 28374,
+      "cachedTokens": 12672,
+      "searches": 6,
+      "costUsd": 0.011135831999999998,
+      "ms": 26061
+    },
+    {
+      "id": "excalidraw",
+      "kind": "software",
+      "top": [
+        "Excalidraw 94%",
+        "tldraw 5%"
+      ],
+      "rank": 1,
+      "status": "solved",
+      "steps": 6,
+      "llmCalls": 9,
+      "tokens": 27077,
+      "inputTokens": 23820,
+      "cachedTokens": 10752,
+      "searches": 4,
+      "costUsd": 0.007893312,
+      "ms": 20253
+    },
+    {
+      "id": "radio-garden",
+      "kind": "website",
+      "top": [
+        "Radio Garden 99%"
+      ],
+      "rank": 1,
+      "status": "solved",
+      "steps": 8,
+      "llmCalls": 10,
+      "tokens": 32244,
+      "inputTokens": 29774,
+      "cachedTokens": 15872,
+      "searches": 4,
+      "costUsd": 0.007229831999999999,
+      "ms": 21960
+    },
+    {
+      "id": "flux",
+      "kind": "software",
+      "top": [
+        "f.lux 72%",
+        "Redshift 26%"
+      ],
+      "rank": 1,
+      "status": "solved",
+      "steps": 9,
+      "llmCalls": 16,
+      "tokens": 83095,
+      "inputTokens": 66593,
+      "cachedTokens": 31488,
+      "searches": 7,
+      "costUsd": 0.030522828,
+      "ms": 93365
+    },
+    {
+      "id": "spend-bill-gates",
+      "kind": "website",
+      "top": [
+        "Spend Bill Gates' Money 99%"
+      ],
+      "rank": 1,
+      "status": "solved",
+      "steps": 7,
+      "llmCalls": 10,
+      "tokens": 34012,
+      "inputTokens": 28514,
+      "cachedTokens": 14080,
+      "searches": 3,
+      "costUsd": 0.01101228,
+      "ms": 40093
+    },
+    {
+      "id": "tldr",
+      "kind": "software",
+      "top": [
+        "tldr-pages (tldr) 94%",
+        "cheat.sh 5%"
+      ],
+      "rank": 1,
+      "status": "solved",
+      "steps": 5,
+      "llmCalls": 8,
+      "tokens": 31535,
+      "inputTokens": 26777,
+      "cachedTokens": 10368,
+      "searches": 6,
+      "costUsd": 0.010694507999999998,
+      "ms": 31079
+    }
+  ]
+}

@@ -20,6 +20,9 @@ export type CaseResult = {
   steps?: number;
   llmCalls?: number;
   tokens?: number;
+  /** 输入 token 里命中服务商缓存的数量 */
+  cachedTokens?: number;
+  inputTokens?: number;
   searches?: number;
   ms: number;
   costUsd?: number;
@@ -34,9 +37,20 @@ export function parseCases(jsonl: string): EvalCase[] {
     .map((l) => JSON.parse(l) as EvalCase);
 }
 
+/**
+ * 模型常把译名写进括号或用斜线并列，例如 "Limbo（地狱边境）"、"HydroTilt / Hydro Tilt"：
+ * 整个名字、括号外的部分、括号里的每一项、斜线两边的每一项都各算一个名字。
+ */
+export function nameVariants(name: string) {
+  const inside = [...name.matchAll(/[（(]([^（）()]*)[）)]/g)].map((m) => m[1]);
+  const outside = name.replace(/[（(][^（）()]*[）)]/g, " ");
+  const parts = [outside, ...inside].flatMap((p) => p.split(/\s*[/／,，、;；]\s*/));
+  return [...new Set([name, ...parts].map((p) => p.trim()).filter(Boolean))];
+}
+
 /** A ranked entry is correct when its name or any alias matches any accepted answer. */
 export function rankOfAnswer(ranked: Array<{ name: string; aliases?: string[] }>, answers: string[]) {
-  const i = ranked.findIndex((c) => [c.name, ...(c.aliases ?? [])].some((n) => answers.some((a) => namesMatch(n, a))));
+  const i = ranked.findIndex((c) => [c.name, ...(c.aliases ?? [])].flatMap(nameVariants).some((n) => answers.some((a) => namesMatch(n, a))));
   return i + 1;
 }
 
@@ -59,6 +73,9 @@ export type Summary = {
   avgLlmCalls?: number;
   avgTokens?: number;
   avgSearches?: number;
+  /** 输入 token 里命中缓存的比例 */
+  cacheShare?: number;
+  avgCostUsd?: number;
   totalCostUsd?: number;
   byKind: Record<string, { n: number; hit1: number; hit5: number }>;
 };
@@ -77,7 +94,10 @@ export function summarize(results: CaseResult[]): Summary {
     if (r.rank > 0 && r.rank <= 5) k.hit5 += 1;
   }
   const steps = defined(results.map((r) => r.steps));
+  const tokens = defined(results.map((r) => r.tokens));
   const costs = defined(results.map((r) => r.costUsd));
+  const input = defined(results.map((r) => r.inputTokens)).reduce((a, b) => a + b, 0);
+  const cached = defined(results.map((r) => r.cachedTokens)).reduce((a, b) => a + b, 0);
   return {
     n,
     hit1: at(1),
@@ -88,8 +108,10 @@ export function summarize(results: CaseResult[]): Summary {
     avgMs: mean(results.map((r) => r.ms)),
     avgSteps: steps.length ? mean(steps) : undefined,
     avgLlmCalls: steps.length ? mean(defined(results.map((r) => r.llmCalls))) : undefined,
-    avgTokens: steps.length ? mean(defined(results.map((r) => r.tokens))) : undefined,
+    avgTokens: tokens.length ? mean(tokens) : undefined,
     avgSearches: steps.length ? mean(defined(results.map((r) => r.searches))) : undefined,
+    cacheShare: input > 0 ? cached / input : undefined,
+    avgCostUsd: costs.length ? mean(costs) : undefined,
     totalCostUsd: costs.length ? costs.reduce((a, b) => a + b, 0) : undefined,
     byKind,
   };
@@ -98,8 +120,8 @@ export function summarize(results: CaseResult[]): Summary {
 const pct = (x: number) => `${(x * 100).toFixed(0)}%`;
 
 export function summaryTable(rows: Array<{ label: string; summary: Summary }>) {
-  const head = "| 方法 | 样本 | Hit@1 | Hit@3 | Hit@5 | MRR | 平均耗时 | 平均步数 | 平均 token | 出错 |";
-  const sep = "|---|---|---|---|---|---|---|---|---|---|";
+  const head = "| 方法 | 样本 | Hit@1 | Hit@3 | Hit@5 | MRR | 平均耗时 | 平均步数 | 平均 token | 缓存命中 | 每次费用 | 出错 |";
+  const sep = "|---|---|---|---|---|---|---|---|---|---|---|---|";
   const body = rows.map(({ label, summary: s }) =>
     [
       label,
@@ -111,6 +133,8 @@ export function summaryTable(rows: Array<{ label: string; summary: Summary }>) {
       `${(s.avgMs / 1000).toFixed(1)}s`,
       s.avgSteps !== undefined ? s.avgSteps.toFixed(1) : "-",
       s.avgTokens !== undefined ? `${(s.avgTokens / 1000).toFixed(1)}k` : "-",
+      s.cacheShare !== undefined ? pct(s.cacheShare) : "-",
+      s.avgCostUsd !== undefined ? `$${s.avgCostUsd.toFixed(4)}` : "-",
       s.errors,
     ].join(" | "),
   );
