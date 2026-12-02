@@ -124,7 +124,7 @@ export function toolSpecs(opts: { hasSearch: boolean; allowAskUser: boolean }): 
 }
 
 function emptyUsage(): Usage {
-  return { llmCalls: 0, inputTokens: 0, outputTokens: 0, searches: 0, pageReads: 0, catalogLookups: 0 };
+  return { llmCalls: 0, inputTokens: 0, cachedInputTokens: 0, outputTokens: 0, searches: 0, pageReads: 0, catalogLookups: 0 };
 }
 
 function cap(value: unknown) {
@@ -173,6 +173,7 @@ export async function runAgent(session: Session, deps: AgentDeps, opts: RunOptio
         const res = await llm.chat({ ...req, signal: req.signal ?? opts.signal });
         usage.llmCalls += 1;
         usage.inputTokens += res.usage.inputTokens;
+        usage.cachedInputTokens += res.usage.cachedInputTokens;
         usage.outputTokens += res.usage.outputTokens;
         tracer.end(span, { inputTokens: res.usage.inputTokens, outputTokens: res.usage.outputTokens });
         return res;
@@ -456,7 +457,7 @@ export async function runAgent(session: Session, deps: AgentDeps, opts: RunOptio
         }
         history.push({
           step,
-          assistant: { role: "assistant", content: res.content ?? "" },
+          assistant: { role: "assistant", content: res.content ?? "", ...(res.reasoningContent !== undefined ? { reasoning_content: res.reasoningContent } : {}) },
           results: [],
           extra: [{ role: "user", content: "请通过工具继续；如果已经完成，请调用 finish。" }],
         });
@@ -475,7 +476,12 @@ export async function runAgent(session: Session, deps: AgentDeps, opts: RunOptio
 
       history.push({
         step,
-        assistant: { role: "assistant", content: res.content ?? null, tool_calls: calls },
+        assistant: {
+          role: "assistant",
+          content: res.content ?? null,
+          tool_calls: calls,
+          ...(res.reasoningContent !== undefined ? { reasoning_content: res.reasoningContent } : {}),
+        },
         results: calls.map((c) => {
           const o = outcomes.get(c.id) ?? { content: cap({ error: "未执行：本步已结束" }), summary: "未执行" };
           return { callId: c.id, content: o.content, summary: o.summary };

@@ -9,6 +9,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "tsc --noEmit",
     "test": "vitest run",
+    "test:live": "node --env-file=.env.local ./node_modules/vitest/vitest.mjs run src/core/llm.live.test.ts",
     "eval": "tsx --env-file-if-exists=.env.local scripts/eval.ts",
     "mcp": "tsx --env-file-if-exists=.env.local scripts/mcp.ts"
   },

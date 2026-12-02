@@ -41,9 +41,12 @@ export class Tracer {
   }
 }
 
-export type Pricing = { inputPerM: number; outputPerM: number };
+/** 每百万 token 的美元单价。cachedInputPerM 是命中缓存的输入单价，没设时按普通输入价算。 */
+export type Pricing = { inputPerM: number; cachedInputPerM?: number; outputPerM: number };
 
-export function costUsd(usage: { inputTokens: number; outputTokens: number }, pricing?: Pricing) {
+export function costUsd(usage: { inputTokens: number; cachedInputTokens: number; outputTokens: number }, pricing?: Pricing) {
   if (!pricing) return undefined;
-  return (usage.inputTokens * pricing.inputPerM + usage.outputTokens * pricing.outputPerM) / 1_000_000;
+  const fresh = usage.inputTokens - usage.cachedInputTokens;
+  const cachedPrice = pricing.cachedInputPerM ?? pricing.inputPerM;
+  return (fresh * pricing.inputPerM + usage.cachedInputTokens * cachedPrice + usage.outputTokens * pricing.outputPerM) / 1_000_000;
 }

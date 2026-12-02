@@ -5,7 +5,9 @@ export type ToolCall = { id: string; type: "function"; function: { name: string;
 
 export type ChatMessage =
   | { role: "system" | "user"; content: string }
-  | { role: "assistant"; content: string | null; tool_calls?: ToolCall[] }
+  // reasoning_content：带思考的模型（DeepSeek、Kimi、通义等）返回的思考内容。
+  // 请求里有 tools 时，这些服务商要求把它原样带回后续请求，否则返回 400。
+  | { role: "assistant"; content: string | null; tool_calls?: ToolCall[]; reasoning_content?: string }
   | { role: "tool"; tool_call_id: string; content: string };
 
 export type ToolSpec = {
@@ -23,9 +25,13 @@ export type ChatRequest = {
 
 export type ChatResult = {
   content: string | null;
+  reasoningContent?: string;
   toolCalls: ToolCall[];
-  usage: { inputTokens: number; outputTokens: number };
+  /** cachedInputTokens 是 inputTokens 里命中服务商上下文缓存的部分（价格低很多）。 */
+  usage: TokenUsage;
 };
+
+export type TokenUsage = { inputTokens: number; cachedInputTokens: number; outputTokens: number };
 
 export interface LLM {
   readonly model: string;
@@ -74,8 +80,8 @@ function sleep(ms: number, signal?: AbortSignal) {
 }
 
 type RawResponse = {
-  choices?: Array<{ message?: { content?: string | null; tool_calls?: ToolCall[] } }>;
-  usage?: { prompt_tokens?: number; completion_tokens?: number };
+  choices?: Array<{ message?: { content?: string | null; reasoning_content?: string | null; tool_calls?: ToolCall[] } }>;
+  usage?: { prompt_tokens?: number; completion_tokens?: number; prompt_tokens_details?: { cached_tokens?: number } };
   error?: { message?: string };
 };
 
@@ -123,8 +129,14 @@ export function createOpenAICompatible(config: OpenAICompatibleConfig): LLM {
       if (!message) throw new LLMError("模型服务返回为空（没有 choices）");
       return {
         content: message.content ?? null,
+        reasoningContent: message.reasoning_content ?? undefined,
         toolCalls: (message.tool_calls ?? []).filter((t) => t?.function?.name),
-        usage: { inputTokens: json.usage?.prompt_tokens ?? 0, outputTokens: json.usage?.completion_tokens ?? 0 },
+        usage: {
+          inputTokens: json.usage?.prompt_tokens ?? 0,
+          // 不报告缓存的服务商按没有命中缓存计
+          cachedInputTokens: json.usage?.prompt_tokens_details?.cached_tokens ?? 0,
+          outputTokens: json.usage?.completion_tokens ?? 0,
+        },
       };
     } catch (e) {
       if (req.signal?.aborted) throw new LLMError("已取消");

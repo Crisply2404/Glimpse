@@ -1,4 +1,4 @@
-import type { LLM } from "./llm";
+import type { LLM, TokenUsage } from "./llm";
 import { parseJsonObject } from "./llm";
 import { VERIFIER_SYSTEM } from "./prompts";
 import { applyChecks, type ApplyChecksResult, type CheckInput } from "./session";
@@ -17,7 +17,7 @@ type RawVerification = {
 export type VerificationResult = ApplyChecksResult & {
   candidateId: string;
   sameEntity: boolean;
-  usage: { inputTokens: number; outputTokens: number };
+  usage: TokenUsage;
 };
 
 /** Pick the candidate's richest sources first, within the context budget. */

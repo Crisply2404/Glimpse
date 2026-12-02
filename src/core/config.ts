@@ -27,6 +27,7 @@ export function settingsFromEnv(env: Env = process.env): Settings | null {
   const searchKey = provider === "brave" ? braveKey : provider === "tavily" ? tavilyKey : "";
   const priceIn = Number(pick(env, "LLM_PRICE_INPUT"));
   const priceOut = Number(pick(env, "LLM_PRICE_OUTPUT"));
+  const priceCached = Number(pick(env, "LLM_PRICE_CACHED_INPUT"));
 
   return {
     llm: {
@@ -36,7 +37,8 @@ export function settingsFromEnv(env: Env = process.env): Settings | null {
       verifierModel: pick(env, "LLM_VERIFIER_MODEL") || undefined,
     },
     search: provider && searchKey ? { provider, apiKey: searchKey } : undefined,
-    pricing: priceIn > 0 && priceOut > 0 ? { inputPerM: priceIn, outputPerM: priceOut } : undefined,
+    pricing:
+      priceIn > 0 && priceOut > 0 ? { inputPerM: priceIn, outputPerM: priceOut, ...(priceCached > 0 ? { cachedInputPerM: priceCached } : {}) } : undefined,
   };
 }
 

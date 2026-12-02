@@ -13,3 +13,6 @@ out
 
 # runtime data (opt-in feedback cases)
 data/
+
+# 中间结果：临时脚本、日志、实验输出
+tmp/

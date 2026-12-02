@@ -56,6 +56,8 @@ const candidate = z.object({
 const usage = z.object({
   llmCalls: z.number(),
   inputTokens: z.number(),
+  // 浏览器里保存的旧会话没有这一项
+  cachedInputTokens: z.number().default(0),
   outputTokens: z.number(),
   searches: z.number(),
   pageReads: z.number(),

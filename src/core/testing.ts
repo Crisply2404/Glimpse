@@ -21,11 +21,11 @@ export function call(name: string, args: Record<string, unknown>): ToolCall {
 }
 
 export function reply(toolCalls: ToolCall[], content: string | null = null): ChatResult {
-  return { content, toolCalls, usage: { inputTokens: 100, outputTokens: 20 } };
+  return { content, toolCalls, usage: { inputTokens: 100, cachedInputTokens: 60, outputTokens: 20 } };
 }
 
 export function json(value: unknown): ChatResult {
-  return { content: JSON.stringify(value), toolCalls: [], usage: { inputTokens: 50, outputTokens: 30 } };
+  return { content: JSON.stringify(value), toolCalls: [], usage: { inputTokens: 50, cachedInputTokens: 0, outputTokens: 30 } };
 }
 
 export type Script = {

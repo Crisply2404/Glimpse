@@ -1,4 +1,4 @@
-import type { LLM } from "./llm";
+import type { LLM, TokenUsage } from "./llm";
 import { parseJsonObject } from "./llm";
 import { PLANNER_SYSTEM } from "./prompts";
 import { addClue } from "./session";
@@ -28,7 +28,7 @@ type RawPlan = {
  * Turn the free-text memory into atomic, checkable clues and a first search
  * plan. Runs once per session; later runs reuse the clues the user has edited.
  */
-export async function plan(session: Session, llm: LLM, signal?: AbortSignal): Promise<{ plan: Plan; usage: { inputTokens: number; outputTokens: number } }> {
+export async function plan(session: Session, llm: LLM, signal?: AbortSignal): Promise<{ plan: Plan; usage: TokenUsage }> {
   const userClues = session.clues.filter((c) => c.origin !== "derived");
   const user = [
     `用户原话：${session.description}`,

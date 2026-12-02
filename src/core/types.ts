@@ -85,6 +85,8 @@ export type PendingQuestion = {
 export type Usage = {
   llmCalls: number;
   inputTokens: number;
+  /** inputTokens 里命中服务商上下文缓存的部分。 */
+  cachedInputTokens: number;
   outputTokens: number;
   searches: number;
   pageReads: number;

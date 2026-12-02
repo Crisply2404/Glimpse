@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { chatUrl, createOpenAICompatible, parseJsonObject, redact } from "./llm";
 import { RateLimiter } from "./rate-limit";
+import { costUsd } from "./trace";
 
 const ok = (content: string) =>
   new Response(JSON.stringify({ choices: [{ message: { content } }], usage: { prompt_tokens: 10, completion_tokens: 5 } }), { status: 200 });
@@ -26,7 +27,7 @@ describe("createOpenAICompatible", () => {
     const llm = createOpenAICompatible({ apiKey: "sk-test-123456", model: "m", fetchImpl });
     const res = await llm.chat({ messages: [{ role: "user", content: "x" }] });
     expect(res.content).toBe("hi");
-    expect(res.usage).toEqual({ inputTokens: 10, outputTokens: 5 });
+    expect(res.usage).toEqual({ inputTokens: 10, cachedInputTokens: 0, outputTokens: 5 });
   });
 
   it("does not retry 401 and never leaks the key in the error", async () => {
@@ -63,6 +64,13 @@ describe("helpers", () => {
 
   it("redacts secrets", () => {
     expect(redact("token sk-abcdefghijk failed", ["sk-abcdefghijk"])).toBe("token sk-…[redacted] failed");
+  });
+
+  it("prices cached input tokens separately when a cached price is set", () => {
+    const usage = { inputTokens: 1_000_000, cachedInputTokens: 800_000, outputTokens: 100_000 };
+    expect(costUsd(usage, { inputPerM: 0.3, cachedInputPerM: 0.006, outputPerM: 1.2 })).toBeCloseTo(0.2 * 0.3 + 0.8 * 0.006 + 0.1 * 1.2);
+    expect(costUsd(usage, { inputPerM: 0.3, outputPerM: 1.2 })).toBeCloseTo(0.3 + 0.12);
+    expect(costUsd(usage)).toBeUndefined();
   });
 
   it("rate limiter allows N per window then reports retry-after", () => {
